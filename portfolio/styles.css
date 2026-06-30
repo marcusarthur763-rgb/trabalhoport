@@ -1,0 +1,468 @@
+/* uso geral e fonte geral também */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Optima', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* cores usadas */
+:root {
+    --primaria: #4f46e5;
+    --secundaria: #7c3aed;
+    --escuro: #0f172a;
+    --maisEscuro: #0a0f1c;
+    --claro: #e2e8f0;
+    --vidro: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--escuro);
+    color: var(--claro);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* tema claro ativado pelo javaScript */
+body.tema-claro {
+    --escuro: #f1f5f9;
+    --maisEscuro: #e2e8f0;
+    --claro: #0f172a;
+    --vidro: rgba(0, 0, 0, 0.08);
+    background-color: var(--escuro);
+    color: var(--claro);
+}
+
+
+
+.navegacao {
+    position: fixed;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    width: 100%;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+}
+
+body.tema-claro .navegacao {
+    background: rgba(241, 245, 249, 0.9);
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--claro);
+    font-weight: 500;
+    position: relative;
+    padding-inline: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+/* hover roxo abaixo dos títulos lá em cima */
+.menu-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.4s ease;
+}
+
+.menu-link:hover::after {
+    width: 100%;
+}
+
+/* botão de alterar o tema */
+.tema-btn {
+    background: none;
+    border: 1px solid var(--vidro);
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+}
+
+.tema-btn:hover {
+    border-color: var(--primaria);
+}
+
+
+.cabecalho {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+.foto-perfil {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primaria);
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.4);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    margin: 10px 0 6px;
+}
+
+.cabecalho-subtitulo {
+    font-size: 1.2rem;
+    color: var(--claro);
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+}
+
+
+.cabecalho-btn {
+    text-decoration: none;
+    color: var(--claro);
+    border: 2px solid var(--primaria);
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cabecalho-btn:hover {
+    background: var(--primaria);
+    color: #fff;
+}
+
+
+.secao {
+    padding: 6rem 2rem;
+}
+
+
+.secao-titulo {
+    font-size: 2.5rem;
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+
+.secao-titulo::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+}
+
+
+
+.sobre-caixa {
+    padding: 2.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sobre-paragrafo {
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* 
+   parte das formações */
+
+.formacao-caixa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.formacao-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.formacao-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primaria);
+}
+
+.formacao-icone {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.formacao-nome {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--claro);
+    margin-bottom: 0.4rem;
+}
+
+.formacao-lugar {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin-bottom: 0.2rem;
+}
+
+.formacao-periodo {
+    font-size: 0.85rem;
+    color: var(--claro);
+    font-weight: 500;
+}
+
+
+
+.projetos-caixa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projetos-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.projetos-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secundaria);
+}
+
+.projeto-imagem {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.projetos-card-corpo {
+    padding: 1.5rem;
+}
+
+.info-projetos {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--primaria);
+    margin-bottom: 0.7rem;
+}
+
+.paragrafo-projetos {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.8;
+    margin-bottom: 1rem;
+}
+
+.card-link {
+    font-size: 0.9rem;
+    color: var(--secundaria);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.card-link:hover {
+    color: var(--primaria);
+}
+
+/* 
+   região de contato
+*/
+
+.contato-caixa {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.formulario-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.grupo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.label-form {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.campo-form,
+.texto-form {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--vidro);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--claro);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.campo-form:focus,
+.texto-form:focus {
+    border-color: var(--primaria);
+}
+
+.texto-form {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* mensagens de erro */
+.erro-form {
+    font-size: 0.82rem;
+    color: #f87171;
+    min-height: 1rem;
+}
+
+.btn-enviar {
+    padding: 0.9rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.btn-enviar:hover {
+    opacity: 0.88;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.modal-overlay.ativo {
+    display: flex;
+}
+
+.modal {
+    background: var(--maisEscuro);
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 360px;
+    width: 90%;
+}
+
+.modal-icone {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.modal-titulo {
+    font-size: 1.4rem;
+    color: var(--claro);
+    margin-bottom: 0.5rem;
+}
+
+.modal-texto {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+}
+
+.modal-btn {
+    padding: 0.7rem 2rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--primaria);
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.modal-btn:hover {
+    opacity: 0.85;
+}
+
+
+
+/* 
+   reponsividade
+ */
+
+@media (max-width: 768px) {
+
+    .menu {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .secao-titulo {
+        font-size: 1.8rem;
+    }
+
+    .foto-perfil {
+        width: 150px;
+        height: 150px;
+    }
+
+}

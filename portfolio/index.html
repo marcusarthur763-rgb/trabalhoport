@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Marcus Arthur</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navegacao">
+        <ul class="menu">
+
+            <li>
+                <a href="#sobre-mim" class="menu-link">Sobre Mim</a>
+            </li>
+
+            <li>
+                <a href="#formacao" class="menu-link">Formação</a>
+            </li>
+
+            <li>
+                <a href="#projetos" class="menu-link">Projetos</a>
+            </li>
+
+            <li>
+                <a href="#contato" class="menu-link">Contato</a>
+            </li>
+
+            <!-- botão pra alternar os temas -->
+            <li>
+                <button class="tema-btn" id="tema-btn" onclick="alternarTema()">☀️</button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="./img/img/fotoperfil.jpg" alt="Foto de Marcus Arthur" class="foto-perfil">
+        <h1>Marcus Arthur Garcia de Brito</h1>
+        <p class="cabecalho-subtitulo">Estudante de Análise e Desenvolvimento de Sistemas</p>
+        <a href="#sobre-mim" class="cabecalho-btn">Conheça meu trabalho</a>
+    </main>
+
+    <section id="sobre-mim" class="secao">
+        <h2 class="secao-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá, sou Marcus Arthur, estudante de Análise e Desenvolvimento de Sistemas, trabalho em logística no Mercado Livre, sou movido a tecnlogia e admirador de programação e arte. Aqui você pode dar uma olhada em meus projetos e formações. Sinta-se a vontade para entrar em contato comigo via email!
+        </div>
+    </section>
+
+
+    <section id="formacao" class="secao">
+        <h2 class="secao-titulo">Formação</h2>
+        <div class="formacao-caixa">
+
+
+            <div class="formacao-card">
+                <h3 class="formacao-nome">Análise e Desenvolvimento de Sistemas</h3>
+                <p class="formacao-lugar">UNINTER - Centro Universitário Internacional</p>
+                <p class="formacao-periodo">2025 - em curso</p>
+            </div>
+
+
+            <div class="formacao-card">
+                <h3 class="formacao-nome">Ensino Médio Completo</h3>
+                <p class="formacao-lugar">Escola de Educação Básica João Silveira</p>
+                <p class="formacao-periodo">2024 - Concluído</p>
+            </div>
+
+
+            <div class="formacao-card">
+                <h3 class="formacao-nome">Idiomas</h3>
+                <p class="formacao-lugar">Português - Nativo</p>
+                <p class="formacao-periodo">Inglês - Avançado</p>
+            </div>
+
+            <div class="formacao-card">
+                <h3 class="formacao-nome">Técnico em Marketing</h3>
+                <p class="formacao-lugar">Escola de Educação Básica João Silveira - CATEC</p>
+                <p class="formacao-periodo">2024 - Concluído</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- parte do único projeto que fiz (só coloquei um mesmo porque foi o único relevante que achei) -->
+    <section id="projetos" class="secao">
+        <h2 class="secao-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+
+
+            <div class="projetos-card">
+                <img src="./img/img/fotoprojeto.png" alt="Atividade Extensionista" class="projeto-imagem">
+                <div class="projetos-card-corpo">
+                    <h3 class="info-projetos">UMA TEORIA VIRANDO REALIDADE</h3>
+                    <p class="paragrafo-projetos">
+                        Um projeto extensionista que foi realizado em sua primeira fase, que seria o levantamento de dados e resultados. Se trata da divulgação de informações acerca do uso indevido de IAs pelas corporações e sociedade, nele eu uso minhas melhores habilidades em design gráfico.
+                    </p>
+                </div>
+            </div>
+
+    </section>
+
+    <!-- seção de preenchimento do formulário validado pelo js -->
+    <section id="contato" class="secao">
+        <h2 class="secao-titulo">Contato</h2>
+        <div class="contato-caixa">
+
+            <form class="formulario-contato" id="formulario" onsubmit="validarFormulario(event)">
+
+                <div class="grupo-form">
+                    <label for="nome" class="label-form">Nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Seu nome completo"
+                        class="campo-form">
+                    <span class="erro-form" id="erro-nome"></span>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="email" class="label-form">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemplo@dominio.com"
+                        class="campo-form">
+                    <span class="erro-form" id="erro-email"></span>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="mensagem" class="label-form">Mensagem</label>
+                    <textarea
+                        class="texto-form"
+                        id="mensagem"
+                        name="mensagem"
+                        placeholder="Digite sua mensagem aqui..."></textarea>
+                    <span class="erro-form" id="erro-mensagem"></span>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar mensagem</button>
+
+            </form>
+
+            <!--confirmação do envio da mensagem-->
+            <div class="modal-overlay" id="modal-overlay">
+                <div class="modal">
+                    <h3 class="modal-titulo">Mensagem enviada!</h3>
+                    <p class="modal-texto">Obrigado pelo contato. Responderei em breve.</p>
+                    <button class="modal-btn" onclick="fecharModal()">Fechar</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JavaScript externo com validação, modal e tema -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
